@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Portfólio</title>
+</head>
+
+<body>
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li>
+                <a href="#inicio" class="menu-link">Início</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+            <li>
+                <a href="#projetos" class="menu-link">Projetos</a>
+            </li>
+            <li>
+                <a href="#contatos" class="menu-link">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="img/Perfil 1.png" alt="Foto de perfil" class="foto-perfil">
+        <h1>Henrique Santana</h1>
+        <p class="cabecalho-sub-titulo">Desenvolvedor Web em formação</p>
+    </main>
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Sou estudante de Análise e Desenvolvimento de Sistemas, em transição para a área
+                de Tecnologia da Informação. Estou sempre buscando aprender e aprimorar minhas habilidades, com foco em
+                criar soluções eficientes e projetos de qualidade.
+                Tenho interesse em programação e gosto de aprender na prática, explorando novas ferramentas e
+                desenvolvendo minhas capacidades constantemente.</p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <a href="projeto-trilha-agroecologica.html" class="projeto-card">
+                <img src="img/Projeto 1.jpg" alt="Projeto 1" class="projetos-imagem">
+                <h3 class="info-projetos">Trilha Agroecologica</h3>
+                <p class="paragrafo-projetos">Projeto de uma Trilha Agroecologica no Instituto Federal Baiano - Campus
+                    Serrinha</p>
+            </a>
+
+            <a href="projeto-assistente-ater.html" class="projeto-card">
+                <img src="img/Projeto 2.jpg" alt="Projeto 2" class="projetos-imagem">
+                <h3 class="info-projetos">Assistente Técnico – ATER</h3>
+                <p class="paragrafo-projetos">Reativação da casa de farinha na comunidade da Mombaça</p>
+            </a>
+
+            <a href="projeto-if-baiano-energia-solar.html" class="projeto-card">
+                <img src="img/Projeto 3.jpg" alt="Projeto 3" class="projetos-imagem">
+                <h3 class="info-projetos">Projeto IF Baiano Energia Solar</h3>
+                <p class="paragrafo-projetos">Estudo de caso de horta familiar com energia solar no Instituto
+                    Federal Baiano - Campus Serrinha</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="nome-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+
+            <div class="grupo-form">
+                <textarea class="text-form" placeholder="Digite sua Mensagem" rows="6" id="mensagem"></textarea>
+            </div>
+
+            <button type="submit">Enviar via Whatsapp</button>
+        </form>
+
+    </section>
+</body>
+
+<script>
+    function enviarWhats(event) {
+        event.preventDefault();
+
+        const nome = document.getElementById('nome');
+        const mensagem = document.getElementById('mensagem');
+        const telefone = '5575997108704';
+
+        const texto = `Olá, me chamo ${nome.value} e gostaria de entrar em contato com você. Minha mensagem é: ${mensagem.value}`;
+        const msgFormatada = encodeURIComponent(texto);
+
+        const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+        window.open(url, '_blank');
+    }
+</script>
+
+</html>
